@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+*.dump
+backups
+**/node_modules/
+.env.*
+!.env.example
+build/
+coverage/

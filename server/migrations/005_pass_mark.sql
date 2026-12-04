@@ -1,0 +1,3 @@
+ALTER TABLE school_settings
+  ADD COLUMN IF NOT EXISTS pass_percent NUMERIC(5,2) NOT NULL DEFAULT 33
+  CHECK (pass_percent BETWEEN 0 AND 100);

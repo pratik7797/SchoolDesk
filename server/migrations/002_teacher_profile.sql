@@ -1,0 +1,16 @@
+
+ALTER TABLE teachers
+  ADD COLUMN IF NOT EXISTS email VARCHAR(160),
+  ADD COLUMN IF NOT EXISTS date_of_birth DATE,
+  ADD COLUMN IF NOT EXISTS gender VARCHAR(30),
+  ADD COLUMN IF NOT EXISTS address TEXT,
+  ADD COLUMN IF NOT EXISTS photo_url TEXT,
+  ADD COLUMN IF NOT EXISTS qualification TEXT,
+  ADD COLUMN IF NOT EXISTS experience_years NUMERIC(5,2),
+  ADD COLUMN IF NOT EXISTS designation VARCHAR(120),
+  ADD COLUMN IF NOT EXISTS joining_date DATE,
+  ADD COLUMN IF NOT EXISTS employment_status VARCHAR(30) NOT NULL DEFAULT 'Active';
+
+CREATE INDEX IF NOT EXISTS idx_teachers_active
+  ON teachers(name)
+  WHERE deleted_at IS NULL;
